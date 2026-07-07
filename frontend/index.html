@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Support Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🔧</span>
+                    <h1>IT-Support Hub</h1>
+                </div>
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="uk">🇺🇦 Укр</button>
+                    <button class="lang-btn" data-lang="ru" style="background: #4472C4; color: white;">🇷🇺 Рус</button>
+                    <button class="lang-btn" data-lang="en">🇬🇧 Eng</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="content-wrapper">
+                <section class="form-section">
+                    <div class="section-header">
+                        <h2 data-i18n="form_title">New Ticket</h2>
+                        <p class="subtitle" data-i18n="subtitle">Support Ticket System</p>
+                    </div>
+
+                    <form id="ticketForm" class="ticket-form" enctype="multipart/form-data">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="labels.email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="labels.phone">Phone</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="labels.company">Company</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="labels.department">Department</label>
+                                <input type="text" id="department" name="department">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label data-i18n="labels.description">Description</label>
+                            <textarea id="description" name="description" rows="5" required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label data-i18n="labels.logs">Logs</label>
+                            <textarea id="logs" name="logs" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label data-i18n="labels.photo">Photo</label>
+                            <div class="file-upload">
+                                <input type="file" id="photo" name="photo" accept="image/*,.pdf,.txt,.log">
+                                <div class="file-upload-label">
+                                    <span class="upload-icon">📎</span>
+                                    <span class="upload-text">Choose file or drag here</span>
+                                </div>
+                            </div>
+                            <div class="file-info" id="fileInfo"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" data-i18n="form_submit">Submit</button>
+                            <button type="reset" class="btn btn-secondary" data-i18n="form_reset">Clear</button>
+                        </div>
+
+                        <div id="loadingState" class="loading-state" style="display: none;">
+                            <div class="spinner"></div>
+                            <span data-i18n="messages.loading">Loading...</span>
+                        </div>
+                    </form>
+
+                    <div id="successMessage" class="alert alert-success" style="display: none;">
+                        <span class="alert-icon">✓</span>
+                        <span class="alert-text" id="successText"></span>
+                    </div>
+
+                    <div id="errorMessage" class="alert alert-error" style="display: none;">
+                        <span class="alert-icon">✕</span>
+                        <span class="alert-text" id="errorText"></span>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 IT-Support Hub</p>
+            <p><a href="/admin">Admin Panel</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
