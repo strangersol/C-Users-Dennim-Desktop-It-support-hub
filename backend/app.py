@@ -10,10 +10,14 @@ from flask import Flask, render_template, request, jsonify, session, send_file
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
+# Загружаем переменные окружения
 load_dotenv()
 
-sys.path.insert(0, os.path.dirname(__file__))
+# Получаем путь к текущей папке backend
+backend_dir = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, backend_dir)
 
+# Теперь импортируем с правильным путем
 from config import Config
 from database import TicketDatabase
 from telegram_bot import TelegramBot
